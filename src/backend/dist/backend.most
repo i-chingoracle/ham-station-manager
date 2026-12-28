@@ -1,0 +1,614 @@
+// Version: 4.0.0
+type AccessControlState__45017055 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__708614415<Principal, UserRole__1073662873>
+  };
+type AntennaSystem__1051021940 =
+  {
+    archived : Bool;
+    componentIds : [Id__942213689];
+    id : Id__942213689;
+    name : Text;
+    notes : Text
+  };
+type AntennaSystem__162982984 =
+  {
+    archived : Bool;
+    componentIds : [Id__407182025];
+    id : Id__407182025;
+    name : Text;
+    notes : Text
+  };
+type AwardCredit__737523617 =
+  {
+    awardType : AwardType__808897643;
+    band : ?Text;
+    creditedDate : ?DateText__762537557;
+    entityCode : ?Nat;
+    entityName : ?Text;
+    id : Id__333922272;
+    mode : ?Text;
+    notes : Text;
+    state : ?Text
+  };
+type AwardCredit__753679033 =
+  {
+    awardType : AwardType__730604940;
+    band : ?Text;
+    creditedDate : ?Text;
+    entityCode : ?Nat;
+    entityName : ?Text;
+    id : Id__942213689;
+    mode : ?Text;
+    notes : Text;
+    state : ?Text
+  };
+type AwardType__730604940 =
+  {#CUSTOM; #DXCC; #DXCC_CHALLENGE; #POTA; #SOTA; #VUCC; #WAC; #WAS; #WPX};
+type AwardType__808897643 =
+  {#CUSTOM; #DXCC; #DXCC_CHALLENGE; #POTA; #SOTA; #VUCC; #WAC; #WAS; #WPX};
+type BatchStatus__400938645 = {#Draft; #Ready; #Received; #Sent};
+type BatchStatus__674715713 = {#Draft; #Ready; #Received; #Sent};
+type ContestQSO__28225782 =
+  {
+    band : Text;
+    callSign : Text;
+    date : DateText__762537557;
+    exchangeReceived : Text;
+    exchangeSent : Text;
+    id : Id__272837016;
+    mode : Text;
+    multiplier : Bool;
+    points : Nat;
+    qsoId : ?Id__272837016;
+    serialReceived : Nat;
+    serialSent : Nat;
+    sessionId : Id__272837016;
+    time : TimeText__23368687
+  };
+type ContestQSO__903304647 =
+  {
+    band : Text;
+    callSign : Text;
+    date : Text;
+    exchangeReceived : Text;
+    exchangeSent : Text;
+    id : Id__942213689;
+    mode : Text;
+    multiplier : Bool;
+    points : Nat;
+    qsoId : ?Id__942213689;
+    serialReceived : Nat;
+    serialSent : Nat;
+    sessionId : Id__942213689;
+    time : Text
+  };
+type ContestSession__354796865 =
+  {
+    active : Bool;
+    endDatetime : ?Int;
+    exchanges : [ExchangeDefinition__764748918];
+    headers : SubmissionHeaders__506410008;
+    id : Id__942213689;
+    name : Text;
+    operatorCall : Text;
+    overrides : [(Text, Text)];
+    startDatetime : Int;
+    templateId : Text
+  };
+type ContestSession__90518973 =
+  {
+    active : Bool;
+    endDatetime : ?Timestamp__861722132;
+    exchanges : [ExchangeDefinition__961733803];
+    headers : SubmissionHeaders__356404811;
+    id : Id__272837016;
+    name : Text;
+    operatorCall : Text;
+    overrides : [(Text, Text)];
+    startDatetime : Timestamp__861722132;
+    templateId : ContestTemplateId__206203714
+  };
+type ContestTemplateId__206203714 = Text;
+type Data__26836670<T> = {var count : Nat__402453670; elements : [var ?T]};
+type Data__788600287<K, V> =
+  {var count : Nat__402453670; kvs : [var ?(K, V)]};
+type DateText__486722616 = DateText__762537557;
+type DateText__762537557 = Text;
+type DxccEntity__154683208 =
+  {
+    code : Nat;
+    continent : Text;
+    cqZone : Nat;
+    isDeleted : Bool;
+    ituZone : Nat;
+    name : Text;
+    prefix : Text
+  };
+type DxccEntity__57044406 =
+  {
+    code : Nat;
+    continent : Text;
+    cqZone : Nat;
+    isDeleted : Bool;
+    ituZone : Nat;
+    name : Text;
+    prefix : Text
+  };
+type EquipmentCategory__463854077 =
+  {#Accessory; #Amplifier; #Antenna; #Feedline; #Other; #Radio; #Tuner};
+type EquipmentCategory__699384115 =
+  {#Accessory; #Amplifier; #Antenna; #Feedline; #Other; #Radio; #Tuner};
+type EquipmentCondition__124229076 = {#Excellent; #Fair; #Good; #Poor};
+type EquipmentCondition__22467862 = {#Excellent; #Fair; #Good; #Poor};
+type EquipmentItem__1045527834 =
+  {
+    archived : Bool;
+    category : EquipmentCategory__463854077;
+    condition : EquipmentCondition__124229076;
+    id : Id__407182025;
+    model : Text;
+    notes : Text;
+    purchaseDate : ?DateText__762537557;
+    serialNumber : Text
+  };
+type EquipmentItem__693504216 =
+  {
+    archived : Bool;
+    category : EquipmentCategory__699384115;
+    condition : EquipmentCondition__22467862;
+    id : Id__942213689;
+    model : Text;
+    notes : Text;
+    purchaseDate : ?Text;
+    serialNumber : Text
+  };
+type ExchangeDefinition__764748918 =
+  {description : Text; name : Text; required : Bool};
+type ExchangeDefinition__961733803 =
+  {description : Text; name : Text; required : Bool};
+type Id__272837016 = Id__389469852;
+type Id__333922272 = Id__389469852;
+type Id__389469852 = Nat;
+type Id__407182025 = Id__389469852;
+type Id__609483263 = Id__389469852;
+type Id__816228504 = Id__389469852;
+type Id__942213689 = Nat;
+type Internal__490304972<K, V> =
+  {children : [var ?Node__431649168<K, V>]; data : Data__788600287<K, V>};
+type Internal__761035883<T> =
+  {children : [var ?Node__618883238<T>]; data : Data__26836670<T>};
+type Leaf__230697251<T> = {data : Data__26836670<T>};
+type Leaf__980843946<K, V> = {data : Data__788600287<K, V>};
+type List__150337535<T> =
+  {
+    var blockIndex : Nat__402453670;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__402453670
+  };
+type List__971900258<T> = List__150337535<T>;
+type Map__708614415<K, V> = Map__971250969<K, V>;
+type Map__89396485<K, V> =
+  {var root : Node__431649168<K, V>; var size : Nat__402453670};
+type Map__971250969<K, V> = Map__89396485<K, V>;
+type Nat__402453670 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__1009974194 =
+  {
+    accessControlState : AccessControlState__45017055;
+    userStates : Map__708614415<Principal, UserState__485333388>
+  };
+type Node__431649168<K, V> =
+  {#internal : Internal__490304972<K, V>; #leaf : Leaf__980843946<K, V>};
+type Node__618883238<T> =
+  {#internal : Internal__761035883<T>; #leaf : Leaf__230697251<T>};
+type OldActor__326789543 =
+  {
+    accessControlState : AccessControlState__45017055;
+    userStates : Map__708614415<Principal, OldUserState__616208084>
+  };
+type OldAntennaSystem__1011052778 =
+  {
+    antennaType : OldAntennaType__690134670;
+    azimuth : ?Float;
+    bands : [Text];
+    connector : OldConnectorType__112382724;
+    feedlineLength : Float;
+    feedlineType : OldFeedlineType__691779871;
+    gain : ?Float;
+    heightAGL : ?Float;
+    id : Nat;
+    inService : Bool;
+    installationDate : Text;
+    location : Text;
+    maxPower : ?Nat;
+    name : Text;
+    notes : Text
+  };
+type OldAntennaType__690134670 =
+  {
+    #Dipole;
+    #Dish;
+    #HexBeam;
+    #Loop;
+    #MagneticLoop;
+    #Other;
+    #Quad;
+    #Vertical;
+    #WireAntenna;
+    #Yagi
+  };
+type OldAwardType__90618735 =
+  {#CUSTOM; #DXCC; #DXCC_CHALLENGE; #POTA; #SOTA; #VUCC; #WAC; #WAS; #WPX};
+type OldBandCondition__110012244 =
+  {
+    aIndex : Nat;
+    date : Text;
+    kIndex : Nat;
+    notes : Text;
+    sfi : Nat;
+    sn : Nat
+  };
+type OldConnectorType__112382724 = {#BNC; #NType; #OtherConnector; #SO239};
+type OldContestQSO__870159748 =
+  {
+    band : Text;
+    callSign : Text;
+    date : Text;
+    exchangeReceived : Text;
+    exchangeSent : Text;
+    id : Nat;
+    mode : Text;
+    multiplier : Bool;
+    points : Nat;
+    serialReceived : Nat;
+    serialSent : Nat;
+    sessionId : Nat;
+    time : Text
+  };
+type OldContestSession__924992045 =
+  {
+    active : Bool;
+    bands : [Text];
+    endDatetime : ?Int;
+    exchangeSent : Text;
+    id : Nat;
+    mode : Text;
+    name : Text;
+    operatorCall : Text;
+    operatorClass : Text;
+    powerCategory : Text;
+    startDatetime : Int
+  };
+type OldDxccEntity__10412177 =
+  {
+    continent : Text;
+    cqZone : Nat;
+    dxccNumber : Nat;
+    isActive : Bool;
+    ituZone : Nat;
+    name : Text;
+    prefix : Text
+  };
+type OldEquipmentCategory__395758249 =
+  {
+    #Accessories;
+    #Amplifier;
+    #Antenna;
+    #Computer;
+    #Feedline;
+    #Interface;
+    #Keyer;
+    #Other;
+    #PowerSupply;
+    #Receiver;
+    #Rotator;
+    #Transceiver
+  };
+type OldEquipmentCondition__18615904 = {#Excellent; #Fair; #Good; #Poor};
+type OldEquipmentItem__514341541 =
+  {
+    category : OldEquipmentCategory__395758249;
+    condition : OldEquipmentCondition__18615904;
+    currentValue : Float;
+    description : Text;
+    id : Nat;
+    loan : ?OldLoanRecord__418946700;
+    location : Text;
+    maintenance : [OldMaintenanceRecord__1045928403];
+    manufacturer : Text;
+    model : Text;
+    name : Text;
+    notes : Text;
+    purchaseDate : Text;
+    purchasePrice : Float;
+    serialNumber : Text;
+    status : OldEquipmentStatus__293476553
+  };
+type OldEquipmentStatus__293476553 =
+  {#ForSale; #InUse; #OnLoan; #Retired; #Spare};
+type OldFeedlineType__691779871 =
+  {#CoaxLMR400; #CoaxRG58; #CoaxRG8; #LadderLine; #OpenWire; #OtherFeedline};
+type OldLoanRecord__418946700 =
+  {
+    conditionNotes : Text;
+    contactName : Text;
+    dateOut : Text;
+    expectedReturn : Text;
+    isLent : Bool;
+    returnDate : ?Text
+  };
+type OldMaintenanceRecord__1045928403 =
+  {
+    cost : Float;
+    date : Text;
+    description : Text;
+    notes : Text;
+    performedBy : Text
+  };
+type OldOperatorProfile__187353692 =
+  {
+    additionalCallSigns : [Text];
+    arrlNumber : Text;
+    callSign : Text;
+    club : Text;
+    cqZone : Nat;
+    entity : Text;
+    frn : Text;
+    gridSquare : Text;
+    ituZone : Nat;
+    licenseClass : Text;
+    licenseExpiration : Text;
+    location : Text;
+    mailingAddress : Text;
+    name : Text;
+    part97Notes : Text;
+    qth : Text
+  };
+type OldPropagationMode__81133433 =
+  {#Aurora; #EME; #MeteorScatter; #Satellite; #SporadicE};
+type OldQSLBatch__754850293 =
+  {
+    bureau : Text;
+    id : Nat;
+    name : Text;
+    qsoIds : [Nat];
+    receivedDate : ?Text;
+    sentDate : ?Text
+  };
+type OldQSO__41132694 =
+  {
+    antenna : ?Text;
+    antennaId : ?Nat;
+    band : Text;
+    callSign : Text;
+    contest : ?Text;
+    continent : Text;
+    country : Text;
+    cqZone : Nat;
+    date : Text;
+    entity : Text;
+    frequency : ?Float;
+    gridSquare : ?Text;
+    ituZone : Nat;
+    lotwConfirmed : Bool;
+    lotwUploaded : Bool;
+    mode : Text;
+    notes : Text;
+    operatorName : ?Text;
+    potaRef : ?Text;
+    power : ?Nat;
+    propagationMode : ?OldPropagationMode__81133433;
+    qslReceived : Bool;
+    qslSent : Bool;
+    qth : ?Text;
+    rstReceived : Text;
+    rstSent : Text;
+    sotaRef : ?Text;
+    state : ?Text;
+    time : Text
+  };
+type OldReminder__387848784 =
+  {
+    category : Text;
+    completed : Bool;
+    description : Text;
+    dueDate : Text;
+    title : Text
+  };
+type OldUserState__616208084 =
+  {
+    antennas : Map__708614415<Nat, OldAntennaSystem__1011052778>;
+    awards : Set__414064950<OldAwardType__90618735>;
+    bandConditions : List__971900258<OldBandCondition__110012244>;
+    contestQSOs : Map__708614415<Nat, OldContestQSO__870159748>;
+    contestSessions : Map__708614415<Nat, OldContestSession__924992045>;
+    entities : Map__708614415<Text, OldDxccEntity__10412177>;
+    equipItems : Map__708614415<Nat, OldEquipmentItem__514341541>;
+    nextId : Nat;
+    operator : ?OldOperatorProfile__187353692;
+    qslBatches : Map__708614415<Nat, OldQSLBatch__754850293>;
+    qsos : Map__708614415<Nat, OldQSO__41132694>;
+    reminders : Map__708614415<Nat, OldReminder__387848784>
+  };
+type OperatorProfile__335847336 =
+  {
+    club : Text;
+    contestCategory : Text;
+    contestPower : Text;
+    gridSquare : Text;
+    location : Text;
+    mailingAddress : Text;
+    name : Text;
+    operatorCallSign : Text;
+    stationCallSign : Text
+  };
+type OperatorProfile__804913967 =
+  {
+    club : Text;
+    contestCategory : Text;
+    contestPower : Text;
+    gridSquare : Text;
+    location : Text;
+    mailingAddress : Text;
+    name : Text;
+    operatorCallSign : Text;
+    stationCallSign : Text
+  };
+type QSLBatch__366644082 =
+  {
+    createdDate : DateText__762537557;
+    destination : Text;
+    id : Id__609483263;
+    name : Text;
+    notes : Text;
+    qsoIds : [Id__609483263];
+    sentDate : ?DateText__762537557;
+    status : BatchStatus__674715713
+  };
+type QSLBatch__689233519 =
+  {
+    createdDate : Text;
+    destination : Text;
+    id : Id__942213689;
+    name : Text;
+    notes : Text;
+    qsoIds : [Id__942213689];
+    sentDate : ?Text;
+    status : BatchStatus__400938645
+  };
+type QSLMethod__955436577 = {#Bureau; #Direct; #Electronic; #Manager; #Other};
+type QSLMethod__975015519 = {#Bureau; #Direct; #Electronic; #Manager; #Other};
+type QSLStatus__241568112 =
+  {#Confirmed; #No; #Queued; #Received; #Requested; #Sent};
+type QSLStatus__711407802 =
+  {#Confirmed; #No; #Queued; #Received; #Requested; #Sent};
+type QSO__368388325 =
+  {
+    adifExtra : [(Text, Text)];
+    band : Text;
+    callSign : Text;
+    contestExchangeReceived : ?Text;
+    contestExchangeSent : ?Text;
+    date : DateText__486722616;
+    dxccEntityCode : ?Nat;
+    dxccEntityName : ?Text;
+    frequency : ?Float;
+    gridSquare : ?Text;
+    id : Id__816228504;
+    lotwReceived : Bool;
+    lotwSent : Bool;
+    mode : Text;
+    notes : Text;
+    qslReceivedDate : ?DateText__486722616;
+    qslReceivedMethod : ?QSLMethod__975015519;
+    qslReceivedStatus : QSLStatus__711407802;
+    qslSentDate : ?DateText__486722616;
+    qslSentMethod : ?QSLMethod__975015519;
+    qslSentStatus : QSLStatus__711407802;
+    rstReceived : Text;
+    rstSent : Text;
+    state : ?Text;
+    stationSetupId : ?Id__816228504;
+    submode : ?Text;
+    time : TimeText__201137153
+  };
+type QSO__925708080 =
+  {
+    adifExtra : [(Text, Text)];
+    band : Text;
+    callSign : Text;
+    contestExchangeReceived : ?Text;
+    contestExchangeSent : ?Text;
+    date : Text;
+    dxccEntityCode : ?Nat;
+    dxccEntityName : ?Text;
+    frequency : ?Float;
+    gridSquare : ?Text;
+    id : Id__942213689;
+    lotwReceived : Bool;
+    lotwSent : Bool;
+    mode : Text;
+    notes : Text;
+    qslReceivedDate : ?Text;
+    qslReceivedMethod : ?QSLMethod__955436577;
+    qslReceivedStatus : QSLStatus__241568112;
+    qslSentDate : ?Text;
+    qslSentMethod : ?QSLMethod__955436577;
+    qslSentStatus : QSLStatus__241568112;
+    rstReceived : Text;
+    rstSent : Text;
+    state : ?Text;
+    stationSetupId : ?Id__942213689;
+    submode : ?Text;
+    time : Text
+  };
+type Set__125771042<T> =
+  {var root : Node__618883238<T>; var size : Nat__402453670};
+type Set__414064950<T> = Set__125771042<T>;
+type SubmissionHeaders__356404811 =
+  {
+    category : Text;
+    club : Text;
+    mailingAddress : Text;
+    operatorCategory : Text;
+    power : Text;
+    soapbox : Text
+  };
+type SubmissionHeaders__506410008 =
+  {
+    category : Text;
+    club : Text;
+    mailingAddress : Text;
+    operatorCategory : Text;
+    power : Text;
+    soapbox : Text
+  };
+type TimeText__201137153 = TimeText__23368687;
+type TimeText__23368687 = Text;
+type Timestamp__301639476 = Int;
+type Timestamp__861722132 = Timestamp__301639476;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserState__32673402 =
+  {
+    antennaSystems : Map__708614415<Id__407182025, AntennaSystem__162982984>;
+    awardCredits : Map__708614415<Id__333922272, AwardCredit__737523617>;
+    contestQSOs : Map__708614415<Id__272837016, ContestQSO__28225782>;
+    contestSessions : Map__708614415<Id__272837016, ContestSession__90518973>;
+    dxccEntities : Map__708614415<Nat, DxccEntity__154683208>;
+    equipmentItems : Map__708614415<Id__407182025, EquipmentItem__1045527834>;
+    nextId : {var value : Nat};
+    profile : {var value : ?OperatorProfile__804913967};
+    qslBatches : Map__708614415<Id__609483263, QSLBatch__366644082>;
+    qsos : Map__708614415<Id__816228504, QSO__368388325>
+  };
+type UserState__485333388 =
+  {
+    antennaSystems : Map__708614415<Id__942213689, AntennaSystem__1051021940>;
+    awardCredits : Map__708614415<Id__942213689, AwardCredit__753679033>;
+    contestQSOs : Map__708614415<Id__942213689, ContestQSO__903304647>;
+    contestSessions :
+      Map__708614415<Id__942213689, ContestSession__354796865>;
+    dxccEntities : Map__708614415<Nat, DxccEntity__57044406>;
+    equipmentItems : Map__708614415<Id__942213689, EquipmentItem__693504216>;
+    nextId : {var value : Nat};
+    profile : {var value : ?OperatorProfile__335847336};
+    qslBatches : Map__708614415<Id__942213689, QSLBatch__689233519>;
+    qsos : Map__708614415<Id__942213689, QSO__925708080>
+  };
+{
+  "20261219_000000" : (old : OldActor__326789543) -> NewActor__1009974194
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__708614415<Principal, UserRole__1073662873>
+    };
+  stable userStates :
+    {
+      var root : Node__431649168<Principal, UserState__32673402>;
+      var size : Nat__402453670
+    }
+};

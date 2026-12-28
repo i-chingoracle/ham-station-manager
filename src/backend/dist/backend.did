@@ -1,0 +1,501 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type WasSummary = 
+ record {
+   ambiguousStates: vec text;
+   confirmed: nat;
+   credited: nat;
+   missingStates: vec text;
+   worked: nat;
+ };
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type TimeText = text;
+type SubmissionHeaders = 
+ record {
+   category: text;
+   club: text;
+   mailingAddress: text;
+   operatorCategory: text;
+   power: text;
+   soapbox: text;
+ };
+type Result = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type RestoreResult = 
+ record {
+   awardCredits: nat;
+   contestSessions: nat;
+   inventory: nat;
+   qslBatches: nat;
+   qsos: nat;
+ };
+type QSOInput = 
+ record {
+   adifExtra: vec record {
+                    text;
+                    text;
+                  };
+   band: text;
+   callSign: text;
+   contestExchangeReceived: opt text;
+   contestExchangeSent: opt text;
+   date: DateText;
+   dxccEntityCode: opt nat;
+   dxccEntityName: opt text;
+   frequency: opt float64;
+   gridSquare: opt text;
+   lotwReceived: bool;
+   lotwSent: bool;
+   mode: text;
+   notes: text;
+   qslReceivedDate: opt DateText;
+   qslReceivedMethod: opt QSLMethod;
+   qslReceivedStatus: QSLStatus;
+   qslSentDate: opt DateText;
+   qslSentMethod: opt QSLMethod;
+   qslSentStatus: QSLStatus;
+   rstReceived: text;
+   rstSent: text;
+   state: opt text;
+   stationSetupId: opt Id;
+   submode: opt text;
+   time: TimeText;
+ };
+type QSOFilter = 
+ record {
+   band: opt text;
+   callSign: opt text;
+   dxccEntityCode: opt nat;
+   fromDate: opt DateText;
+   mode: opt text;
+   state: opt text;
+   toDate: opt DateText;
+ };
+type QSO = 
+ record {
+   adifExtra: vec record {
+                    text;
+                    text;
+                  };
+   band: text;
+   callSign: text;
+   contestExchangeReceived: opt text;
+   contestExchangeSent: opt text;
+   date: DateText;
+   dxccEntityCode: opt nat;
+   dxccEntityName: opt text;
+   frequency: opt float64;
+   gridSquare: opt text;
+   id: Id;
+   lotwReceived: bool;
+   lotwSent: bool;
+   mode: text;
+   notes: text;
+   qslReceivedDate: opt DateText;
+   qslReceivedMethod: opt QSLMethod;
+   qslReceivedStatus: QSLStatus;
+   qslSentDate: opt DateText;
+   qslSentMethod: opt QSLMethod;
+   qslSentStatus: QSLStatus;
+   rstReceived: text;
+   rstSent: text;
+   state: opt text;
+   stationSetupId: opt Id;
+   submode: opt text;
+   time: TimeText;
+ };
+type QSLStatus = 
+ variant {
+   Confirmed;
+   No;
+   Queued;
+   Received;
+   Requested;
+   Sent;
+ };
+type QSLMethod = 
+ variant {
+   Bureau;
+   Direct;
+   Electronic;
+   Manager;
+   Other;
+ };
+type QSLBatchInput = 
+ record {
+   destination: text;
+   name: text;
+   notes: text;
+ };
+type QSLBatch = 
+ record {
+   createdDate: DateText;
+   destination: text;
+   id: Id;
+   name: text;
+   notes: text;
+   qsoIds: vec Id;
+   sentDate: opt DateText;
+   status: BatchStatus;
+ };
+type OperatorProfile = 
+ record {
+   club: text;
+   contestCategory: text;
+   contestPower: text;
+   gridSquare: text;
+   location: text;
+   mailingAddress: text;
+   name: text;
+   operatorCallSign: text;
+   stationCallSign: text;
+ };
+type Id = nat;
+type GapRow = 
+ record {
+   band: opt text;
+   entityCode: opt nat;
+   entityName: opt text;
+   mode: opt text;
+   qsoIds: vec Id;
+   state: opt text;
+   status: AwardStatus;
+ };
+type ExchangeDefinition = 
+ record {
+   description: text;
+   name: text;
+   required: bool;
+ };
+type EquipmentItemInput = 
+ record {
+   archived: bool;
+   category: EquipmentCategory;
+   condition: EquipmentCondition;
+   model: text;
+   notes: text;
+   purchaseDate: opt DateText;
+   serialNumber: text;
+ };
+type EquipmentItem = 
+ record {
+   archived: bool;
+   category: EquipmentCategory;
+   condition: EquipmentCondition;
+   id: Id;
+   model: text;
+   notes: text;
+   purchaseDate: opt DateText;
+   serialNumber: text;
+ };
+type EquipmentCondition = 
+ variant {
+   Excellent;
+   Fair;
+   Good;
+   Poor;
+ };
+type EquipmentCategory = 
+ variant {
+   Accessory;
+   Amplifier;
+   Antenna;
+   Feedline;
+   Other;
+   Radio;
+   Tuner;
+ };
+type DxccSource = 
+ record {
+   revisionDate: DateText;
+   sourceName: text;
+ };
+type DxccEntity = 
+ record {
+   code: nat;
+   continent: text;
+   cqZone: nat;
+   isDeleted: bool;
+   ituZone: nat;
+   name: text;
+   prefix: text;
+ };
+type DateText = text;
+type ContestTemplateId = text;
+type ContestSessionInput = 
+ record {
+   exchanges: vec ExchangeDefinition;
+   headers: SubmissionHeaders;
+   name: text;
+   operatorCall: text;
+   overrides: vec record {
+                    text;
+                    text;
+                  };
+   templateId: ContestTemplateId;
+ };
+type ContestSession = 
+ record {
+   active: bool;
+   endDatetime: opt Timestamp;
+   exchanges: vec ExchangeDefinition;
+   headers: SubmissionHeaders;
+   id: Id;
+   name: text;
+   operatorCall: text;
+   overrides: vec record {
+                    text;
+                    text;
+                  };
+   startDatetime: Timestamp;
+   templateId: ContestTemplateId;
+ };
+type ContestQSOInput = 
+ record {
+   band: text;
+   callSign: text;
+   date: DateText;
+   exchangeReceived: text;
+   exchangeSent: text;
+   mode: text;
+   multiplier: bool;
+   points: nat;
+   qsoId: opt Id;
+   serialReceived: nat;
+   serialSent: nat;
+   sessionId: Id;
+   time: TimeText;
+ };
+type ContestQSO = 
+ record {
+   band: text;
+   callSign: text;
+   date: DateText;
+   exchangeReceived: text;
+   exchangeSent: text;
+   id: Id;
+   mode: text;
+   multiplier: bool;
+   points: nat;
+   qsoId: opt Id;
+   serialReceived: nat;
+   serialSent: nat;
+   sessionId: Id;
+   time: TimeText;
+ };
+type ChallengeMatrix = 
+ record {
+   bands: vec text;
+   cells: vec ChallengeCell;
+   entityCodes: vec nat;
+   qualifyingPairs: nat;
+ };
+type ChallengeCell = 
+ record {
+   band: text;
+   entityCode: nat;
+   status: AwardStatus;
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+type CabrilloPreview = 
+ record {
+   content: text;
+   missingFields: vec text;
+ };
+type BatchStatus = 
+ variant {
+   Draft;
+   Ready;
+   Received;
+   Sent;
+ };
+type BackupPayload = 
+ record {
+   antennaSystems: vec AntennaSystem;
+   awardCredits: vec AwardCredit;
+   contestQSOs: vec ContestQSO;
+   contestSessions: vec ContestSession;
+   exportedAt: int;
+   inventory: vec EquipmentItem;
+   profile: opt OperatorProfile;
+   qslBatches: vec QSLBatch;
+   qsos: vec QSO;
+   version: nat;
+ };
+type AwardType = 
+ variant {
+   CUSTOM;
+   DXCC;
+   DXCC_CHALLENGE;
+   POTA;
+   SOTA;
+   VUCC;
+   WAC;
+   WAS;
+   WPX;
+ };
+type AwardStatus = 
+ record {
+   confirmed: bool;
+   credited: bool;
+   worked: bool;
+ };
+type AwardCreditInput = 
+ record {
+   awardType: AwardType;
+   band: opt text;
+   creditedDate: opt DateText;
+   entityCode: opt nat;
+   entityName: opt text;
+   mode: opt text;
+   notes: text;
+   state: opt text;
+ };
+type AwardCredit = 
+ record {
+   awardType: AwardType;
+   band: opt text;
+   creditedDate: opt DateText;
+   entityCode: opt nat;
+   entityName: opt text;
+   id: Id;
+   mode: opt text;
+   notes: text;
+   state: opt text;
+ };
+type AntennaSystemInput = 
+ record {
+   archived: bool;
+   componentIds: vec Id;
+   name: text;
+   notes: text;
+ };
+type AntennaSystem = 
+ record {
+   archived: bool;
+   componentIds: vec Id;
+   id: Id;
+   name: text;
+   notes: text;
+ };
+type AdifRecord = 
+ record {
+   errors: vec text;
+   fields: vec record {
+                 text;
+                 text;
+               };
+ };
+type AdifImportResult = 
+ record {
+   errors: vec text;
+   imported: nat;
+   skippedDuplicates: nat;
+ };
+type AdifImportPreview = 
+ record {
+   errorCount: nat;
+   records: vec AdifRecord;
+   totalRecords: nat;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addAntennaSystem: (input: AntennaSystemInput) -> (Id);
+  addAwardCredit: (input: AwardCreditInput) -> (Id);
+  addContestQSO: (input: ContestQSOInput) -> (Id);
+  addEquipmentItem: (input: EquipmentItemInput) -> (Id);
+  addQSOsToBatch: (batchId: Id, qsoIds: vec Id) -> (opt QSLBatch);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createContestSession: (input: ContestSessionInput) -> (Id);
+  createQSLBatch: (input: QSLBatchInput) -> (QSLBatch);
+  createQSO: (input: QSOInput) -> (Id);
+  deleteAntennaSystem: (id: Id) -> (bool);
+  deleteAwardCredit: (id: Id) -> (bool);
+  deleteContestQSO: (id: Id) -> (bool);
+  deleteEquipmentItem: (id: Id) -> (bool);
+  deleteQSLBatch: (id: Id) -> (bool);
+  deleteQSO: (id: Id) -> (bool);
+  endContestSession: (id: Id) -> (bool);
+  execute: (qJson: text) -> (Result) query;
+  exportAdif: (filter: opt QSOFilter) -> (text) query;
+  exportBackup: () -> (BackupPayload) query;
+  findContestDuplicates: (sessionId: Id, callSign: text, band: text, mode:
+   text) -> (vec ContestQSO) query;
+  getAntennaSystems: (includeArchived: bool) -> (vec AntennaSystem) query;
+  getApiDoc: () -> (text) query;
+  getAwardCredits: () -> (vec AwardCredit) query;
+  getAwardGapAnalysis: (awardType: AwardType) -> (vec GapRow) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getChallengeMatrix: () -> (ChallengeMatrix) query;
+  getContestQSOs: (sessionId: Id) -> (vec ContestQSO) query;
+  getContestSessions: (includeInactive: bool) -> (vec ContestSession) query;
+  getDeletedDxccEntities: () -> (vec DxccEntity) query;
+  getDxccEntities: () -> (vec DxccEntity) query;
+  getDxccSource: () -> (DxccSource) query;
+  getEquipmentItems: (includeArchived: bool) -> (vec EquipmentItem) query;
+  getOperatorProfile: () -> (opt OperatorProfile) query;
+  getQSLBatches: () -> (vec QSLBatch) query;
+  getQSO: (id: Id) -> (opt QSO) query;
+  getQSOs: (filter: opt QSOFilter) -> (vec QSO) query;
+  getWasSummary: () -> (WasSummary) query;
+  importAdif: ("text": text, skipDuplicates: bool) -> (AdifImportResult);
+  isCallerAdmin: () -> (bool) query;
+  markBatchSent: (batchId: Id, sentDate: text) -> (opt QSLBatch);
+  previewAdifImport: ("text": text) -> (AdifImportPreview) query;
+  previewCabrillo: (sessionId: Id, overrides: vec record {
+                                                    text;
+                                                    text;
+                                                  }) ->
+   (CabrilloPreview) query;
+  removeQSOsFromBatch: (batchId: Id, qsoIds: vec Id) -> (opt QSLBatch);
+  restoreBackup: (payload: BackupPayload) -> (RestoreResult);
+  schema: () -> (text) query;
+  setOperatorProfile: (input: OperatorProfile) -> ();
+  updateAntennaSystem: (id: Id, input: AntennaSystemInput) -> (bool);
+  updateContestSession: (id: Id, input: ContestSessionInput) -> (bool);
+  updateEquipmentItem: (id: Id, input: EquipmentItemInput) -> (bool);
+  updateQSLBatch: (id: Id, input: QSLBatchInput) -> (opt QSLBatch);
+  updateQSO: (id: Id, input: QSOInput) -> (bool);
+}
